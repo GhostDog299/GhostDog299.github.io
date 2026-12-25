@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sukrit Singh, software engineering student</title>
-<meta name="claude:search" content="Personal portfolio site of Sukrit Singh, a software engineering co-op student. Visitors pick the role they are hiring for to see matching projects, filter projects by skill, and try small text demos. White, cream, black and gold, with a classic serif.">
+<meta name="claude:search" content="Personal portfolio site of Sukrit Singh, a software engineering co-op student. Visitors browse highlights by type of work, filter projects by skill, and try small text demos. White, cream, black and gold, with a classic serif.">
 <meta name="description" content="Sukrit Singh is a third-year software engineering co-op student at Ontario Tech University. Projects in search algorithms, databases, machine learning and full-stack web.">
 <meta property="og:title" content="Sukrit Singh, software engineering student">
 <meta property="og:description" content="Projects in search algorithms, databases, machine learning and full-stack web.">
@@ -51,6 +51,7 @@ h1{font-size:clamp(3.4rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.025em}
 .ask{background:var(--cream);padding:clamp(24px,3vw,40px);border-radius:4px}
 .ask h2{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:20px}
 #fit{margin-top:24px;min-height:15.5em}
+.else{border-top:1px solid #d8cba9;padding-top:16px}
 #fit li{border-top:1px solid #d8cba9}
 #fit button{display:block;width:100%;padding:13px 0;border:0;background:none;text-align:left;line-height:1.45}
 #fit b{font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.25em}
@@ -72,9 +73,10 @@ h1{font-size:clamp(3.4rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.025em}
     <div class="row"><a class="btn main" href="Sukrit_Singh_Resume.pdf">View resume</a><button class="btn" data-copy>Copy my email</button></div>
   </div>
   <div class="ask">
-    <h2 id="askh">What are you hiring for?</h2>
+    <h2 id="askh">What I’ve built</h2>
     <div class="row" id="roles" role="group" aria-labelledby="askh"></div>
     <ul id="fit" aria-live="polite"></ul>
+    <p class="else">Looking for something else? <a href="mailto:singhsukrit2904@gmail.com">Email me</a>.</p>
   </div>
 </div></header>
 
@@ -326,12 +328,13 @@ footer .btn{color:var(--ink)}
     p.scrollIntoView(); p.querySelector('summary').focus({preventScroll: true});
   }
 
-  // Match projects to a role
+  // Highlights by type of work
   const roles = {
-    'Full-stack': [['hackstack', 'HackStack Pro', 'A web app from database to browser, with 45 API endpoints.'], ['campusconnect', 'CampusConnect', 'React front end on a Node.js and Express API.'], ['cryptobot', 'CryptoBot', 'A Flask dashboard over a live Python system.']],
-    'Backend and data': [['hackstack', 'HackStack Pro', '17 MySQL tables, with the rules enforced by the database.'], ['cryptobot', 'CryptoBot', 'Hourly data collection into SQLite, with three years of history.'], ['gitlite', 'GitLite', 'Java version control on hand-written data structures.']],
+    'Highlights': [['hackstack', 'HackStack Pro', 'A full web app for running student hackathons.'], ['route', 'Route-planning agent', 'Finds the cheapest route across a city.'], ['cryptobot', 'CryptoBot', 'Tests trading strategies with simulated money.']],
+    'Web apps': [['hackstack', 'HackStack Pro', 'A web app from database to browser, with 45 API endpoints.'], ['campusconnect', 'CampusConnect', 'React front end on a Node.js and Express API.'], ['cryptobot', 'CryptoBot', 'A Flask dashboard over a live Python system.']],
+    'Databases': [['hackstack', 'HackStack Pro', '17 MySQL tables, with the rules enforced by the database.'], ['cryptobot', 'CryptoBot', 'Hourly data collection into SQLite, with three years of history.']],
     'AI and algorithms': [['route', 'Route-planning agent', 'Four search algorithms compared over thousands of runs.'], ['cryptobot', 'CryptoBot', 'A model that retrains nightly and has to earn its place.'], ['gitlite', 'GitLite', 'Line comparison, hashing, trees and linked lists.']],
-    'Testing and QA': [['cryptobot', 'CryptoBot', '81 automated tests, plus limits that stop unsafe changes.'], ['route', 'Route-planning agent', '64 automated tests, checked against known answers.'], ['chillsense', 'ChillSense Connect', 'A full requirements specification to test against.']]
+    'Testing': [['cryptobot', 'CryptoBot', '81 automated tests, plus limits that stop unsafe changes.'], ['route', 'Route-planning agent', '64 automated tests, checked against known answers.'], ['chillsense', 'ChillSense Connect', 'A full requirements specification to test against.']]
   };
   choices($('roles'), Object.keys(roles), role => $('fit').replaceChildren(...roles[role].map(([id, name, why]) => {
     const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span');
