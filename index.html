@@ -1,968 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sukrit Singh — Software Engineering Student</title>
-  <meta name="description" content="Sukrit Singh, third-year Software Engineering (Co-op) student at Ontario Tech University. Projects, experience and resume."/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #080C14;
-      --surface: #0E1420;
-      --surface2: #141B2D;
-      --accent: #00C6FF;
-      --accent2: #7B5EA7;
-      --text: #E8EAF0;
-      --muted: #6B7280;
-      --border: rgba(255,255,255,0.07);
-      --glow: 0 0 40px rgba(0,198,255,0.15);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── NOISE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.2rem 3rem;
-      background: rgba(8,12,20,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      padding: 8rem 3rem 4rem;
-      overflow: hidden;
-    }
-
-    .hero-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0,198,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,198,255,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-    }
-
-    .hero-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      pointer-events: none;
-    }
-
-    .orb-1 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(0,198,255,0.18) 0%, transparent 70%);
-      top: -100px; right: -100px;
-      animation: float 8s ease-in-out infinite;
-    }
-
-    .orb-2 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(123,94,167,0.15) 0%, transparent 70%);
-      bottom: 0; left: 10%;
-      animation: float 10s ease-in-out infinite reverse;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-30px); }
-    }
-
-    .hero-content {
-      position: relative;
-      max-width: 900px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      border: 1px solid rgba(0,198,255,0.3);
-      padding: 0.35rem 0.9rem;
-      border-radius: 2px;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .hero-name {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.2rem;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-
-    .hero-name span {
-      display: block;
-      background: linear-gradient(135deg, #00C6FF 0%, #7B5EA7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-sub {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      animation: fadeUp 0.6s 0.3s ease both;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.6rem;
-      border-radius: 3px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      text-decoration: none;
-      transition: all 0.25s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #080C14;
-      font-weight: 400;
-      box-shadow: 0 0 30px rgba(0,198,255,0.3);
-    }
-
-    .btn-primary:hover {
-      background: #fff;
-      box-shadow: 0 0 50px rgba(0,198,255,0.5);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: transparent;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 2rem;
-      left: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      animation: fadeUp 0.6s 0.5s ease both;
-    }
-
-    .scroll-line {
-      width: 40px;
-      height: 1px;
-      background: var(--muted);
-      animation: scrollLine 2s ease-in-out infinite;
-    }
-
-    @keyframes scrollLine {
-      0%, 100% { width: 40px; opacity: 0.4; }
-      50% { width: 70px; opacity: 1; }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── SECTION BASE ── */
-    section {
-      padding: 6rem 3rem;
-      position: relative;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      letter-spacing: 0.2em;
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      max-width: 60px;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.4;
-    }
-
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 3rem;
-    }
-
-    /* ── ABOUT ── */
-    #about {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    #about .about-text p {
-      color: #9CA3AF;
-      margin-bottom: 1.2rem;
-      font-weight: 300;
-      font-size: 1.05rem;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-
-    .stat-box {
-      background: var(--surface);
-      padding: 1.8rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s;
-    }
-
-    .stat-box:hover { background: var(--surface2); }
-
-    .stat-box::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 2px; height: 100%;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .stat-box:hover::before { opacity: 1; }
-
-    .stat-num {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-    }
-
-    /* ── SKILLS ── */
-    #skills { border-top: 1px solid var(--border); }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.8rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0,198,255,0.3);
-      box-shadow: var(--glow);
-    }
-
-    .skill-card-icon {
-      font-size: 1.6rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .skill-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      padding: 0.25rem 0.6rem;
-      background: rgba(0,198,255,0.08);
-      border: 1px solid rgba(0,198,255,0.2);
-      color: var(--accent);
-      border-radius: 2px;
-    }
-
-    /* ── PROJECTS ── */
-    #projects { border-top: 1px solid var(--border); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(0,198,255,0.35);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow);
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-    }
-
-    .project-card:hover::before { transform: scaleX(1); }
-
-    .project-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      opacity: 0.5;
-      margin-bottom: 0.8rem;
-      letter-spacing: 0.1em;
-    }
-
-    .project-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.7rem;
-      letter-spacing: -0.01em;
-    }
-
-    .project-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.6;
-      flex: 1;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .project-tech {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .project-link {
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: gap 0.2s;
-    }
-
-    .project-link:hover { gap: 0.6rem; }
-
-    /* ── EXPERIENCE ── */
-    #experience { border-top: 1px solid var(--border); }
-
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 8px; bottom: 8px;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-bottom: 3rem;
-    }
-
-    .timeline-item:last-child { padding-bottom: 0; }
-
-    .timeline-dot {
-      position: absolute;
-      left: -2.4rem;
-      top: 6px;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(0,198,255,0.6);
-    }
-
-    .timeline-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.4rem;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .timeline-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .timeline-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      padding: 0.2rem 0.6rem;
-      border: 1px solid rgba(0,198,255,0.25);
-      white-space: nowrap;
-    }
-
-    .timeline-org {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.8rem;
-      font-style: italic;
-    }
-
-    .timeline-bullets {
-      list-style: none;
-      padding: 0;
-    }
-
-    .timeline-bullets li {
-      font-size: 0.9rem;
-      color: #9CA3AF;
-      padding: 0.3rem 0;
-      padding-left: 1.2rem;
-      position: relative;
-      font-weight: 300;
-    }
-
-    .timeline-bullets li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 0.7rem;
-      top: 0.4rem;
-    }
-
-    /* ── CONTACT ── */
-    #contact {
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .contact-inner {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .contact-inner p {
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 2.5rem;
-      font-size: 1.05rem;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 0.6rem 1.2rem;
-      border: 1px solid var(--border);
-      transition: all 0.25s;
-      letter-spacing: 0.05em;
-    }
-
-    .contact-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 20px rgba(0,198,255,0.1);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: #374151;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── SCROLL REVEAL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      #hero { padding: 7rem 1.5rem 4rem; }
-      section { padding: 4rem 1.5rem; }
-      #about { grid-template-columns: 1fr; gap: 2.5rem; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukrit Singh, software engineering student</title>
+<meta name="claude:search" content="Personal portfolio site of Sukrit Singh, a software engineering co-op student. Visitors pick the role they are hiring for to see matching projects, filter projects by skill, and try small text demos. White, cream, black and gold, with a classic serif.">
+<meta name="description" content="Sukrit Singh is a third-year software engineering co-op student at Ontario Tech University. Projects in search algorithms, databases, machine learning and full-stack web.">
+<meta property="og:title" content="Sukrit Singh, software engineering student">
+<meta property="og:description" content="Projects in search algorithms, databases, machine learning and full-stack web.">
+<meta property="og:url" content="https://ghostdog299.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23161412'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%23e3c983'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Cardo;src:url(fonts/cardo.woff) format('woff');font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:100 1000;src:url(fonts/dm-sans.woff) format('woff');font-display:swap}
+:root{color-scheme:light;--ink:#161412;--soft:#5c564c;--gold:#b48a2c;--cream:#f8f3e6;--line:#e2d9c3;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "DM Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3rem)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.band{padding:clamp(64px,9vw,120px) 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="#hero">SS /</a>
-    <ul class="nav-links">
-      <li><a href="#about">ABOUT</a></li>
-      <li><a href="#skills">SKILLS</a></li>
-      <li><a href="#projects">PROJECTS</a></li>
-      <li><a href="#experience">EXPERIENCE</a></li>
-      <li><a href="#contact">CONTACT</a></li>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:12px;font-weight:500}
+.nav a{padding:8px 0;text-decoration:none;border-bottom:2px solid transparent}
+.nav a:first-child{margin-right:auto}
+.nav a:hover,.nav a[aria-current]{border-color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn,.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:4px;background:#fff;font-weight:500;text-decoration:none}
+.btn.main,.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chip{padding:0 15px;border-color:#cbbf9f}
+.chip:hover{border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:clamp(48px,8vw,112px) 0 clamp(56px,8vw,112px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,6vw,96px);align-items:center}
+h1{font-size:clamp(3.4rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.025em}
+.hero .intro{margin:28px 0 32px;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:30em}
+.ask{background:var(--cream);padding:clamp(24px,3vw,40px);border-radius:4px}
+.ask h2{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:20px}
+#fit{margin-top:24px;min-height:15.5em}
+#fit li{border-top:1px solid #d8cba9}
+#fit button{display:block;width:100%;padding:13px 0;border:0;background:none;text-align:left;line-height:1.45}
+#fit b{font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.25em}
+#fit button:hover b{text-decoration-color:var(--ink)}
+#fit span{display:block;color:var(--soft);margin-top:2px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.nav .wrap{gap:0 22px;font-size:16px}.nav a:first-child{width:100%}#fit{min-height:0}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a href="#top">Sukrit Singh</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="Sukrit_Singh_Resume.pdf">Resume</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Sukrit Singh</h1>
+    <p class="intro">Third-year software engineering co-op student at Ontario Tech University. I work on search algorithms, databases and full-stack web apps, and I’m looking for a software co-op.</p>
+    <div class="row"><a class="btn main" href="Sukrit_Singh_Resume.pdf">View resume</a><button class="btn" data-copy>Copy my email</button></div>
+  </div>
+  <div class="ask">
+    <h2 id="askh">What are you hiring for?</h2>
+    <div class="row" id="roles" role="group" aria-labelledby="askh"></div>
+    <ul id="fit" aria-live="polite"></ul>
+  </div>
+</div></header>
+
+<main>
+<style>
+.filter{margin:28px 0 12px}
+#count{color:var(--soft);margin-bottom:20px}
+.proj{border-top:1px solid var(--line);scroll-margin-top:90px}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj[hidden]{display:none}
+summary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 28px;gap:6px 32px;align-items:baseline;padding:26px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(1.5rem,2.3vw,1.95rem)}
+summary:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.2em}
+summary::after{content:"+";font-size:1.7rem;line-height:1;text-align:right;color:#7d5f17}
+[open]>summary::after{content:"\2212"}
+.meta{color:var(--soft);font-size:16px}
+.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);padding:4px 0 44px;align-items:start}
+.in li{padding:10px 0;border-top:1px solid var(--line)}
+.in li:first-child{border:0;padding-top:0}
+.more{display:inline-block;margin-top:14px;font-weight:500}
+.try{background:var(--cream);border-radius:4px;padding:clamp(20px,2.6vw,32px)}
+.try h4{margin:0 0 6px;font-weight:500;font-size:1.1rem}
+.try p{line-height:1.5}
+.try .row{margin-top:16px}
+.try label{display:grid;gap:4px;font-size:16px;flex:1 1 130px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid #cbbf9f;border-radius:4px;background:#fff;font-size:16px}
+textarea{resize:vertical;line-height:1.5}
+.res{margin-top:18px;padding-top:16px;border-top:1px solid #d8cba9;min-height:4.4em}
+.res b{font-weight:500}
+.note{font-size:15px;color:var(--soft)}
+.diff div{padding:3px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff .add{background:#e3c983}.diff .del{background:#fff;text-decoration:line-through;color:var(--soft)}
+@media(max-width:860px){summary{grid-template-columns:minmax(0,1fr) 28px}summary .meta{grid-column:1/-1;grid-row:2}.in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="row filter" id="filter" role="group" aria-label="Filter projects by skill"></div>
+  <p id="count" aria-live="polite"></p>
+  <div>
+
+  <details class="proj" id="route" data-s="Python,Algorithms" open>
+    <summary><h3>Route-planning agent</h3><span class="meta">Finds the cheapest driving route across a city. Python, team of four, fall 2026.</span></summary>
+    <div class="in">
+      <ul>
+        <li>Compares four search algorithms on the same generated road networks.</li>
+        <li>A* matched the optimal cost on all 2,700 standard runs, with about half the search of uniform cost.</li>
+        <li>A better heuristic, using landmarks, cut that to 8% and kept the route optimal.</li>
+        <li>I presented the search engine and the conclusions, and ran the live demo.</li>
+        <li>64 automated tests, including the textbook Romania map.</li>
+      </ul>
+      <div class="try">
+        <h4 id="algh">Pick an algorithm</h4>
+        <p>See how each one did on the map from our presentation.</p>
+        <div class="row" id="algos" role="group" aria-labelledby="algh"></div>
+        <p class="res" id="algout" aria-live="polite"></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="proj" id="hackstack" data-s="JavaScript,SQL,Node.js">
+    <summary><h3>HackStack Pro</h3><span class="meta">Runs student hackathons from sign-up to judging. MySQL, Node.js and Express, team project, fall 2026.</span></summary>
+    <div class="in">
+      <ul>
+        <li>17 tables, 66 constraints, 15 triggers and 10 views.</li>
+        <li>The rules live in the database, so no client can get around them.</li>
+        <li>45 API endpoints, with separate access for organizers, judges, participants and guests.</li>
+        <li>Pulls commit and language data from GitHub for submissions.</li>
+        <li>Leaderboard scores stay correct while judging is only partly done.</li>
+      </ul>
+      <form class="try" id="score">
+        <h4>Try to break the rules</h4>
+        <p>Judge A is assigned to CampusEats and SunSpot. Judge B is assigned to TriageFlow.</p>
+        <div class="row">
+          <label>Judge<select id="judge"><option>Judge A</option><option>Judge B</option></select></label>
+          <label>Project<select id="sub"><option>CampusEats</option><option>SunSpot</option><option selected>TriageFlow</option></select></label>
+          <label>Score, 0 to 10<input id="pts" type="number" step="0.5" value="9"></label>
+        </div>
+        <div class="row"><button class="btn main">Submit score</button></div>
+        <p class="res" id="scoreout" aria-live="polite">Submit a score to see what the database would say.</p>
+        <p class="note">A simulation of the real rules, with sample judges.</p>
+      </form>
+    </div>
+  </details>
+
+  <details class="proj" id="cryptobot" data-s="Python,SQL,Machine learning">
+    <summary><h3>CryptoBot</h3><span class="meta">Trades fake money on live prices. Python, scikit-learn, Flask and SQLite, personal project, October 2026 to present.</span></summary>
+    <div class="in">
+      <ul>
+        <li>Tracks 20 cryptocurrencies every hour and stores three years of price history.</li>
+        <li>Each strategy gets its own balance and is measured against a benchmark.</li>
+        <li>81 automated tests. No code in it can place a real order.</li>
+        <li><a class="more" style="margin:0" href="https://github.com/GhostDog299/cryptobot">CryptoBot on GitHub</a></li>
+      </ul>
+      <div class="try">
+        <h4 id="whath">What happens if…</h4>
+        <div class="row" id="what" role="group" aria-labelledby="whath"></div>
+        <p class="res" id="whatout" aria-live="polite"></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="proj" id="campusconnect" data-s="JavaScript,React,Node.js">
+    <summary><h3>CampusConnect</h3><span class="meta">A network for university students. React, Node.js and Express, 2026.</span></summary>
+    <div class="in">
+      <ul>
+        <li>A working prototype with a feed, people, shared resources, study groups and profiles.</li>
+        <li>Sign-in uses hashed passwords and tokens, and needs a .edu address.</li>
+      </ul>
+      <p><a class="more" style="margin:0" href="https://github.com/GhostDog299/campusconnect">CampusConnect on GitHub</a></p>
+    </div>
+  </details>
+
+  <details class="proj" id="gitlite" data-s="Java,Algorithms">
+    <summary><h3>GitLite</h3><span class="meta">Version control from the command line. Java, team project, winter 2026.</span></summary>
+    <div class="in">
+      <ul>
+        <li>Commit, diff, undo, rollback and branches.</li>
+        <li>Built on our own linked list, hash table and tree.</li>
+        <li>SHA-256 checks catch altered history.</li>
+        <li><a class="more" style="margin:0" href="https://github.com/Gurkir4tSingh/Version-Control-System-Git-like">GitLite on GitHub</a></li>
+      </ul>
+      <div class="try">
+        <h4>Compare two versions</h4>
+        <p>Edit either side. This uses the same kind of line comparison as GitLite.</p>
+        <div class="row">
+          <label>Before<textarea id="va" rows="4" spellcheck="false">open the file
+read each line
+close the file</textarea></label>
+          <label>After<textarea id="vb" rows="4" spellcheck="false">open the file
+check it exists
+read each line
+close the file</textarea></label>
+        </div>
+        <div class="res diff" id="diff"></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="proj" id="chillsense" data-s="">
+    <summary><h3>ChillSense Connect</h3><span class="meta">Requirements for a smart fridge system. IEEE 29148 and UML, course project, winter 2026.</span></summary>
+    <div class="in">
+      <ul>
+        <li>The full requirements specification, from stakeholders to UML models.</li>
+        <li>Resolved conflicts between requirements, then prioritized them with MoSCoW and AHP.</li>
+      </ul>
+    </div>
+  </details>
+
+  </div>
+</div></section>
+
+<style>
+#experience{background:var(--cream)}
+.jobs{margin-top:40px}
+.jobs li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,6fr);gap:4px 32px;padding:22px 0;border-top:1px solid #d8cba9}
+.jobs h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(32px,6vw,96px)}
+.two h2{font-size:clamp(1.7rem,2.8vw,2.3rem);margin-bottom:20px}
+.two dt{font-weight:500}
+.two dd{margin-bottom:16px;color:var(--soft)}
+@media(max-width:860px){.jobs li,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ul class="jobs">
+      <li><span>2025 to present</span><div><h3>President</h3>Ontario Tech Panjabi Association</div><p>Brought the club back and won student union ratification after an initial denial. I lead a five-person executive team and 40 to 60 members.</p></li>
+      <li><span>2026 to present</span><div><h3>VP, Technical and Events</h3>OTU Stack Club, sponsored by IBM</div><p>Lead event planning, including the club’s first event in fall 2026.</p></li>
+      <li><span>March 2023 to present</span><div><h3>Private, Army Reserve</h3>32 Combat Engineer Regiment, Toronto</div><p>Completed Basic Military Qualification, with First Aid and CPR certification.</p></li>
+      <li><span>December 2024 to August 2025</span><div><h3>Head Detailer</h3>Hyundai</div><p>Led vehicle detailing, getting cars ready for delivery and the lot to dealership standards.</p></li>
+      <li><span>July 2023 to September 2024</span><div><h3>Stock Associate</h3>BOSS, Vaughan</div><p>Handled shipments and replenishment, ran stock counts and resolved discrepancies with head office.</p></li>
     </ul>
-  </nav>
+  </div>
+</section>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-orb orb-1"></div>
-    <div class="hero-orb orb-2"></div>
-    <div class="hero-content">
-      <div class="hero-tag">// SOFTWARE ENGINEERING · ONTARIO TECH UNIVERSITY</div>
-      <h1 class="hero-name">
-        Sukrit<br/><span>Singh.</span>
-      </h1>
-      <p class="hero-sub">
-        Third-year Software Engineering (Co-op) student building full-stack web apps, data-driven tools, and systems in Java and Python. Looking for a software co-op.
-      </p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-primary">View Projects →</a>
-        <a href="https://github.com/GhostDog299" target="_blank" rel="noopener" class="btn btn-ghost">⌥ GitHub</a>
-        <a href="Sukrit_Singh_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">↓ Resume</a>
-      </div>
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt><dd>Java, JavaScript, Python, SQL, HTML and CSS, some C++</dd>
+        <dt>Web</dt><dd>React, Node.js, Express, Flask, REST APIs</dd>
+        <dt>Data</dt><dd>MySQL, SQLite, relational design, scikit-learn, pandas</dd>
+        <dt>Engineering</dt><dd>Data structures and algorithms, automated testing, UML, requirements, Git, AI-assisted development with Claude Code</dd>
+      </dl>
     </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      SCROLL
+    <div>
+      <h2>Education</h2>
+      <dl>
+        <dt>Ontario Tech University</dt><dd>Bachelor of Engineering, Software Engineering (Co-op). Started September 2024, graduating April 2029.</dd>
+        <dt>Toronto Metropolitan University</dt><dd>Biomedical Engineering, 2022 to 2024. Transferred to software engineering.</dd>
+      </dl>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="about-text reveal">
-      <div class="section-label">01 // ABOUT</div>
-      <h2 class="section-title">Builder.<br/>Leader.<br/>Engineer.</h2>
-      <p>I'm a third-year Software Engineering student at Ontario Tech University. I like building things people actually use: a networking platform for university students, a paper-trading system that tests strategies against live market data, and a Git-style version control system built on hand-written data structures.</p>
-      <p>Outside class, I lead the Ontario Tech Panjabi Association as President and serve as VP, Technical and Events, for OTU Stack Club, an IBM-sponsored innovation club. I've also served in the Canadian Army Reserve and led a dealership detailing team, which taught me discipline and how to work under pressure.</p>
-      <p>I'm looking for a software co-op where I can ship real code and keep learning fast.</p>
-      <br/>
-      <a href="mailto:singhsukrit2904@gmail.com" class="btn btn-primary" style="display:inline-flex;">Get in touch →</a>
-    </div>
-    <div class="reveal" style="animation-delay:0.15s">
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num">3rd</div>
-          <div class="stat-label">Year, Software Eng.</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">4</div>
-          <div class="stat-label">Projects Built</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">2</div>
-          <div class="stat-label">Student Clubs Led</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">40+</div>
-          <div class="stat-label">Club Members</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+footer{background:var(--ink);color:#fff}
+footer h2{font-size:clamp(2.2rem,5vw,4rem)}
+footer p{margin-top:16px;max-width:34em;font-size:1.15rem}
+footer .mail{display:inline-block;margin-top:32px;font-weight:500;font-size:clamp(1.15rem,3vw,2rem);text-decoration-color:var(--gold)}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}
+footer li a{display:inline-block;padding:10px 0}
+footer .btn{color:var(--ink)}
+</style>
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Hiring for a software co-op?</h2>
+    <p>I’d like to hear about it. Email is the quickest way to reach me.</p>
+    <a class="mail" href="mailto:singhsukrit2904@gmail.com">singhsukrit2904@gmail.com</a>
+    <ul>
+      <li><a href="tel:+14372300597">437-230-0597</a></li>
+      <li><a href="https://github.com/GhostDog299">github.com/GhostDog299</a></li>
+      <li><a href="Sukrit_Singh_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+    <button class="btn" data-copy style="margin-top:24px">Copy my email</button>
+  </div>
+</footer>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="reveal">
-      <div class="section-label">02 // SKILLS</div>
-      <h2 class="section-title">Tech Stack</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="skill-card-icon">⚙️</div>
-        <h3>Languages</h3>
-        <div class="skill-tags">
-          <span class="tag">Java</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Python</span>
-          <span class="tag">SQL</span>
-          <span class="tag">C++</span>
-          <span class="tag">HTML/CSS</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-icon">🛠️</div>
-        <h3>Frameworks & Tools</h3>
-        <div class="skill-tags">
-          <span class="tag">React</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">SQLite</span>
-          <span class="tag">Git / GitHub</span>
-          <span class="tag">VS Code</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-icon">📐</div>
-        <h3>Engineering</h3>
-        <div class="skill-tags">
-          <span class="tag">REST APIs</span>
-          <span class="tag">Data Structures</span>
-          <span class="tag">OOP Design</span>
-          <span class="tag">Database Design</span>
-          <span class="tag">UML / SRS</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-icon">🧠</div>
-        <h3>Professional</h3>
-        <div class="skill-tags">
-          <span class="tag">Team Leadership</span>
-          <span class="tag">Event Planning</span>
-          <span class="tag">Presentations</span>
-          <span class="tag">Teamwork</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const projects = [...document.querySelectorAll('.proj')];
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="reveal">
-      <div class="section-label">03 // PROJECTS</div>
-      <h2 class="section-title">What I've Built</h2>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-num">01</div>
-        <h3>CampusConnect</h3>
-        <p>A full-stack networking platform for university students, with a feed, people directory, shared resources, study groups and profiles. JWT authentication restricted to university email addresses, and a React front end on a Node.js/Express API.</p>
-        <div class="project-footer">
-          <div class="project-tech">
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-          </div>
-          <a href="https://github.com/GhostDog299/campusconnect" target="_blank" rel="noopener" class="project-link">Code →</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">02</div>
-        <h3>CryptoBot</h3>
-        <p>A paper-trading system that tracks live market data for the top 20 cryptocurrencies and simulates trades with no money at risk. It compares several strategies side by side on a dashboard, with risk limits and automated email summaries.</p>
-        <div class="project-footer">
-          <div class="project-tech">
-            <span class="tag">Python</span>
-            <span class="tag">Machine Learning</span>
-            <span class="tag">SQLite</span>
-          </div>
-          <a href="https://github.com/GhostDog299/cryptobot" target="_blank" rel="noopener" class="project-link">Code →</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">03</div>
-        <h3>GitLite</h3>
-        <p>A team-built command-line version control system with commit, diff, undo/redo, rollback and branching, built on hand-written data structures: a linked list for history, a hash table for file lookup, and a branch tree. Uses an LCS-based diff and SHA-256 integrity checks.</p>
-        <div class="project-footer">
-          <div class="project-tech">
-            <span class="tag">Java</span>
-            <span class="tag">Data Structures</span>
-          </div>
-          <a href="https://github.com/Gurkir4tSingh/Version-Control-System-Git-like" target="_blank" rel="noopener" class="project-link">Code →</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">04</div>
-        <h3>HackStack Pro</h3>
-        <p>A team course project: a database-driven platform for running hackathons, built in three phases from proposal through relational database design to a working web application.</p>
-        <div class="project-footer">
-          <div class="project-tech">
-            <span class="tag">SQL</span>
-            <span class="tag">Database Design</span>
-          </div>
-          <span class="project-link">Course project</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="reveal">
-      <div class="section-label">04 // EXPERIENCE</div>
-      <h2 class="section-title">Where I've Been</h2>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <div class="timeline-title">President</div>
-          <div class="timeline-date">2025 — Present</div>
-        </div>
-        <div class="timeline-org">Ontario Tech Panjabi Association · Oshawa, ON</div>
-        <ul class="timeline-bullets">
-          <li>Revived the club and secured student union ratification for 2026–27 after an initial denial under the campus club cap.</li>
-          <li>Lead a five-person executive team and 40–60 members; organizing a networking event for first- and second-year students.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <div class="timeline-title">VP, Technical and Events</div>
-          <div class="timeline-date">2026 — Present</div>
-        </div>
-        <div class="timeline-org">OTU Stack Club (IBM-sponsored innovation club) · Oshawa, ON</div>
-        <ul class="timeline-bullets">
-          <li>Lead event planning for the club, including its inaugural event in fall 2026.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <div class="timeline-title">Head Detailer</div>
-          <div class="timeline-date">Dec 2024 — Aug 2025</div>
-        </div>
-        <div class="timeline-org">Hyundai</div>
-        <ul class="timeline-bullets">
-          <li>Led vehicle detailing, preparing vehicles for customer delivery and lot display to dealership standards.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <div class="timeline-title">Private, Army Reserve</div>
-          <div class="timeline-date">Mar 2023 — Present</div>
-        </div>
-        <div class="timeline-org">Canadian Armed Forces · 32 Combat Engineer Regiment, Toronto</div>
-        <ul class="timeline-bullets">
-          <li>Completed Basic Military Qualification, including First Aid and CPR certification.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <div class="timeline-title">Stock Associate</div>
-          <div class="timeline-date">Jul 2023 — Present</div>
-        </div>
-        <div class="timeline-org">BOSS · Vaughan, ON</div>
-        <ul class="timeline-bullets">
-          <li>Manage incoming shipments and replenishment; run stock counts and reconcile discrepancies with head office.</li>
-        </ul>
-      </div>
-
-
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-inner reveal">
-      <div class="section-label" style="justify-content:center">05 // CONTACT</div>
-      <h2 class="section-title">Let's Connect</h2>
-      <p>Hiring for a software co-op or internship? I'd love to hear from you.</p>
-      <div class="contact-links">
-        <a href="mailto:singhsukrit2904@gmail.com" class="contact-link">✉ singhsukrit2904@gmail.com</a>
-        <a href="https://github.com/GhostDog299" target="_blank" rel="noopener" class="contact-link">⌥ github.com/GhostDog299</a>
-        <a href="tel:4372300597" class="contact-link">✆ 437-230-0597</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Sukrit Singh · Built with HTML, CSS & JS · Hosted on GitHub Pages</p>
-  </footer>
-
-  <script>
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
-
-    // Active nav highlight
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
-      });
-      navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
-      });
+  // A row of buttons where one is always chosen.
+  function choices(box, items, pick, first = 0) {
+    items.forEach((name, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = name;
+      b.addEventListener('click', () => choose(i));
+      box.append(b);
     });
-  </script>
+    const choose = i => { [...box.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); pick(items[i]); };
+    choose(first);
+    return choose;
+  }
+
+  // Filter projects by skill
+  const skills = ['All', 'Python', 'Java', 'JavaScript', 'SQL', 'React', 'Node.js', 'Machine learning', 'Algorithms'];
+  const filter = choices($('filter'), skills, skill => {
+    let n = 0;
+    projects.forEach(p => { p.hidden = skill !== 'All' && !p.dataset.s.split(',').includes(skill); n += !p.hidden; });
+    $('count').textContent = skill === 'All' ? `${n} projects. Select one to open it.` : `${n} ${n === 1 ? 'project uses' : 'projects use'} ${skill}.`;
+  });
+  function show(id) {
+    filter(0);
+    const p = $(id); p.open = true;
+    p.scrollIntoView(); p.querySelector('summary').focus({preventScroll: true});
+  }
+
+  // Match projects to a role
+  const roles = {
+    'Full-stack': [['hackstack', 'HackStack Pro', 'A web app from database to browser, with 45 API endpoints.'], ['campusconnect', 'CampusConnect', 'React front end on a Node.js and Express API.'], ['cryptobot', 'CryptoBot', 'A Flask dashboard over a live Python system.']],
+    'Backend and data': [['hackstack', 'HackStack Pro', '17 MySQL tables, with the rules enforced by the database.'], ['cryptobot', 'CryptoBot', 'Hourly data collection into SQLite, with three years of history.'], ['gitlite', 'GitLite', 'Java version control on hand-written data structures.']],
+    'AI and algorithms': [['route', 'Route-planning agent', 'Four search algorithms compared over thousands of runs.'], ['cryptobot', 'CryptoBot', 'A model that retrains nightly and has to earn its place.'], ['gitlite', 'GitLite', 'Line comparison, hashing, trees and linked lists.']],
+    'Testing and QA': [['cryptobot', 'CryptoBot', '81 automated tests, plus limits that stop unsafe changes.'], ['route', 'Route-planning agent', '64 automated tests, checked against known answers.'], ['chillsense', 'ChillSense Connect', 'A full requirements specification to test against.']]
+  };
+  choices($('roles'), Object.keys(roles), role => $('fit').replaceChildren(...roles[role].map(([id, name, why]) => {
+    const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span');
+    t.textContent = name; s.textContent = why; b.type = 'button'; b.append(t, s); b.addEventListener('click', () => show(id)); li.append(b); return li;
+  })));
+
+  // Route-planning results, from the project's presentation map
+  const results = {
+    'A*': 'Explored 85 intersections and found the cheapest route. It heads toward the goal but still counts what the route has cost so far.',
+    'Uniform cost': 'Explored 129 intersections and found the same cheapest route. It searches in every direction because it doesn’t know where the goal is.',
+    'Greedy': 'Explored only 23 intersections, but its route costs 46% more. It ignores what it has already spent.',
+    'Breadth-first': 'Took the fewest roads, but its route costs 8% more. The fewest roads isn’t always the cheapest way.'
+  };
+  choices($('algos'), Object.keys(results), k => { $('algout').textContent = results[k]; });
+
+  const events = {
+    'a trade goes wrong': 'A stop-loss sells the position. If a strategy falls too far overall, it’s halted until I turn it back on.',
+    'the new model is worse': 'It’s thrown away. A retrained model only replaces the old one if it does better on data neither has seen.',
+    'someone edits the risk limits': 'The bot refuses to start until I approve the change.',
+    'it starts making money': 'Nothing changes yet. It has to beat buy-and-hold for at least eight weeks before I’d consider real money.'
+  };
+  choices($('what'), Object.keys(events), k => { $('whatout').textContent = events[k]; });
+
+  // HackStack Pro's judging rules
+  const assigned = {'Judge A': ['CampusEats', 'SunSpot'], 'Judge B': ['TriageFlow']}, scored = new Set();
+  $('score').addEventListener('submit', e => {
+    e.preventDefault();
+    const j = $('judge').value, s = $('sub').value, raw = $('pts').value, v = Number(raw), key = j + s;
+    const say = (head, why) => { const b = document.createElement('b'); b.textContent = head + ' '; $('scoreout').replaceChildren(b, why); };
+    if (raw === '' || v < 0 || v > 10) say('Rejected.', 'A check constraint only allows scores from 0 to 10.');
+    else if (!assigned[j].includes(s)) say('Rejected.', `${j} isn’t assigned to ${s}. A foreign key blocks it, with no application code.`);
+    else if (scored.has(key)) say('Rejected.', `${j} has already scored ${s}. The primary key stops duplicate scores.`);
+    else { scored.add(key); say('Score recorded.', `${j} gave ${s} ${v} out of 10. Now try sending it again.`); }
+  });
+
+  // Line comparison by longest common subsequence
+  function compare() {
+    const a = $('va').value.split('\n'), b = $('vb').value.split('\n'), n = a.length, m = b.length;
+    const t = Array.from({length: n + 1}, () => new Array(m + 1).fill(0)), out = [];
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    let i = 0, j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && a[i] === b[j]) { out.push(['', a[i]]); i++; j++; }
+      else if (i < n && (j === m || t[i + 1][j] >= t[i][j + 1])) out.push(['del', a[i++]]);
+      else out.push(['add', b[j++]]);
+    }
+    $('diff').replaceChildren(...out.map(([c, line]) => { const d = document.createElement('div'); d.className = c; d.textContent = (c === 'add' ? '+ ' : c === 'del' ? '− ' : '  ') + line; return d; }));
+  }
+  $('va').addEventListener('input', compare); $('vb').addEventListener('input', compare); compare();
+
+  // Copy email
+  document.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent; b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('singhsukrit2904@gmail.com'); b.textContent = 'Email copied'; }
+    catch { b.textContent = 'singhsukrit2904@gmail.com'; }
+    setTimeout(() => { b.textContent = label; }, 2500);
+  }); });
+
+  // Mark the current section in the menu
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')].slice(1);
+  const mark = () => {
+    let now = null;
+    links.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) now = a; });
+    if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) now = links.at(-1);
+    links.forEach(a => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, {passive: true}); mark();
+}
+</script>
 </body>
 </html>
